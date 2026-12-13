@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy &amp; Disclaimer | Titanium Drops</title>
+  <title>Privacy Policy — Titanium Tech Journal</title>
+  <meta name="description" content="Privacy Policy for Titanium Tech Journal, including Google AdSense DoubleClick DART cookie disclosures, GDPR, and CCPA rights.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skindeptrpg-dot.github.io/mars/privacy.html">
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap');
 
@@ -1163,36 +1166,205 @@ footer a:hover {
   color: #cbd5e1;
 }
 
+/* Spec Comparison Table */
+.table-scroll {
+  overflow-x: auto;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.spec-table th, .spec-table td {
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-table th {
+  font-family: var(--font-head);
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.03);
+  color: var(--text);
+}
+
+.spec-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Editorial Long-Form Card */
+.editorial-feature {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.editorial-feature h3 {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  margin: 1.6rem 0 0.6rem;
+  color: #b45309;
+}
+
+.editorial-feature p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+}
+
+.author-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: 16px;
+  background: rgba(217, 119, 6, 0.06);
+  border: 1px solid rgba(217, 119, 6, 0.22);
+  margin-top: 1.5rem;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #ffffff;
+  font-family: var(--font-head);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.contact-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.contact-input:focus {
+  outline: none;
+  border-color: #d97706;
+}
+
+/* GDPR / AdSense Cookie Consent Banner */
+.cookie-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  z-index: 9998;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cookie-banner.show {
+  display: flex;
+}
+
+.cookie-text {
+  font-size: 0.84rem;
+  color: var(--muted);
+  flex: 1;
+  min-width: 240px;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+[data-theme="dark"] .spec-table th {
+  background: rgba(255, 255, 255, 0.04);
+}
+
 </style>
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand-logo">Titanium<span>Drops</span></a>
+      <a href="index.html" class="brand-logo">Titanium<span>Journal</span></a>
       <nav>
         <ul class="nav-menu">
           <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#blog-posts">10,000 Posts</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <article class="article-wrap">
+    <article class="article-wrap" style="max-width:880px;margin:2.5rem auto;">
       <div class="hero-pill">Compliance</div>
-      <h1>Privacy Policy &amp; Promotional Disclaimer</h1>
-      <div class="article-meta"><span>Last Updated: 2026</span></div>
-      <p>Titanium Drops operates as an independent technology review and promotional guide website. We are not affiliated with, endorsed by, or sponsored by Apple Inc.</p>
-      <h2>Third-Party Sponsor Verification</h2>
-      <p>Promotional reward pools and human verification widgets are operated by third-party advertising partners. Participation is free, requires no credit card or banking login, and is subject to regional sponsor availability and partner eligibility rules.</p>
-      <h2>Privacy &amp; Cookies</h2>
-      <p>We do not sell personal contact details. Third-party sponsor widgets may use standard session cookies solely to track offer verification status.</p>
+      <h1>Privacy Policy</h1>
+      <div class="article-meta"><span>Last Updated: December 2026</span></div>
+
+      <p>At Titanium Tech Journal (accessible at https://skindeptrpg-dot.github.io/mars/), protecting visitor privacy is a priority. This Privacy Policy explains what information is collected and how it is used.</p>
+
+      <h2>Consent</h2>
+      <p>By using our website, you consent to this Privacy Policy and agree to its terms.</p>
+
+      <h2>Log Files &amp; Analytics</h2>
+      <p>Standard server and analytics logs may record non-personally-identifying technical metadata such as browser type, referring URL, device viewport, and timestamps to maintain site security and measure article performance.</p>
+
+      <h2>Cookies and Google DoubleClick DART Cookie</h2>
+      <p>Google is a third-party advertising vendor on our site. Google uses cookies, known as DART cookies, to serve ads to visitors based on their visits to this website and other sites across the internet. Visitors may opt out of personalized advertising by visiting Google's Ad Settings (<a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" style="color:#b45309;">https://www.google.com/settings/ads</a>) or reading the Google Advertising Privacy Policy at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener" style="color:#b45309;">https://policies.google.com/technologies/ads</a>.</p>
+
+      <h2>Third-Party Advertising Partners</h2>
+      <p>Some advertising partners, including Google AdSense, may use cookies, JavaScript, or web beacons in their advertisements. Titanium Tech Journal has no access to or control over cookies placed by third-party advertisers. You may disable cookies anytime via your browser settings or our cookie consent bar.</p>
+
+      <h2>GDPR &amp; CCPA Data Protection Rights</h2>
+      <p>Residents of the European Economic Area (GDPR) and California (CCPA) have the right to request access to, correction of, or deletion of personal information, and to opt out of personalized data sharing. To submit a request, contact us via <a href="contact.html" style="color:#b45309;">Contact Us</a> or email <strong>privacy@titaniumtechjournal.com</strong>.</p>
+
+      <h2>Children's Information</h2>
+      <p>Titanium Tech Journal does not knowingly collect Personal Identifiable Information from children under 13. If you believe a child submitted personal details, please contact us immediately for prompt removal.</p>
     </article>
   </main>
 
   <footer>
-    <p><a href="index.html">Back to Home</a></p>
+    <p style="margin-bottom:0.6rem;">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </p>
+    <p>&copy; 2026 Titanium Tech Journal. All rights reserved.</p>
   </footer>
 </body>
 </html>
