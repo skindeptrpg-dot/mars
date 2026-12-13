@@ -1,13 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Titanium Tech Drops — 10,000 iPhone Guides &amp; Sponsor Giveaways</title>
   <meta name="description" content="Explore the iPhone 16 Pro Max Titanium lineup, browse 10,000 tech &amp; safety guides, and enter today's sponsor-funded giveaway drop with zero upfront fees.">
+  <meta name="keywords" content="iPhone 16 Pro Max, Titanium iPhone, iPhone giveaway 2026, smartphone buying guides, sponsor tech drops">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://skindeptrpg-dot.github.io/mars/">
+
+  <!-- Google Search Console & Bing Webmaster Verification (paste your property token if needed) -->
+  <meta name="google-site-verification" content="zwplqHiavHauuAUpn5Lqf4esiFtuWjcr3EdGnsKiPZs" />
+
+  <!-- Favicon (zero-404 inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8fafc' stroke='%23b45309' stroke-width='4'/%3E%3Crect x='20' y='10' width='24' height='44' rx='5' fill='%230f172a'/%3E%3Ccircle cx='32' cy='48' r='2' fill='%23d4a373'/%3E%3C/svg%3E">
+
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Titanium Drops">
+  <meta property="og:url" content="https://skindeptrpg-dot.github.io/mars/">
   <meta property="og:title" content="Titanium Tech Drops — iPhone 16 Pro Max Showcase &amp; 10,000 Blog Posts">
   <meta property="og:description" content="Customize your dream Titanium iPhone model and browse 10,000 curated smartphone &amp; reward guides.">
+  <meta property="og:image" content="https://skindeptrpg-dot.github.io/mars/og-cover.svg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Titanium Tech Drops — 10,000 iPhone Guides">
+  <meta name="twitter:description" content="Customize your Titanium iPhone and explore 10,000 expert tech guides.">
+  <meta name="twitter:image" content="https://skindeptrpg-dot.github.io/mars/og-cover.svg">
+
+  <!-- Google Tag (GA4) Hook: replace G-XXXXXXXXXX with your Measurement ID to activate live analytics -->
+  <script>
+    window.GA4_MEASUREMENT_ID = ""; // Example: "G-1234567890"
+    if (window.GA4_MEASUREMENT_ID && window.GA4_MEASUREMENT_ID.startsWith("G-")) {
+      const gtagSrc = document.createElement("script");
+      gtagSrc.async = true;
+      gtagSrc.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA4_MEASUREMENT_ID;
+      document.head.appendChild(gtagSrc);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", window.GA4_MEASUREMENT_ID);
+    }
+  </script>
+
+  <!-- JSON-LD Structured Data for Google & Bing -->
+  <script type="application/ld+json" id="ld-website">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Titanium Drops",
+    "url": "https://skindeptrpg-dot.github.io/mars/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://skindeptrpg-dot.github.io/mars/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json" id="ld-faq">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is any payment or credit card required to enter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Never pay shipping fees or hand over banking details for a giveaway. Verification relies purely on completing a quick free sponsor interaction."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I need to complete human verification?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Verification stops automated spam bots from flooding entry slots and generates the sponsor advertising revenue that funds promotional rewards."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this blog affiliated with Apple Inc.?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Titanium Drops is an independent tech review blog and promotional portal and is not affiliated with, endorsed by, or sponsored by Apple Inc."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="ld-dynamic-article"></script>
+
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap');
 
@@ -1046,9 +1131,131 @@ footer a:hover {
   color: #b45309;
 }
 
+/* Reading Progress Bar */
+.read-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #d97706, #2563eb);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* Share & Action Bar */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 0.85rem 1rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.share-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.share-btn:hover {
+  border-color: #d97706;
+  transform: translateY(-1px);
+}
+
+/* Theme Toggle Button (Light default, optional Dark) */
+.theme-btn {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 99px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+/* Toast Notification */
+.toast-pop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.75rem 1.2rem;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+  z-index: 99999;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast-pop.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional Dark Mode Override */
+[data-theme="dark"] {
+  --bg: #06070c;
+  --surface: rgba(17, 19, 29, 0.88);
+  --surface-solid: #11131d;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+[data-theme="dark"] .navbar,
+[data-theme="dark"] footer,
+[data-theme="dark"] .modal-card {
+  background: #0b0d14;
+}
+
+[data-theme="dark"] .select-chip,
+[data-theme="dark"] .cat-pill,
+[data-theme="dark"] .search-box,
+[data-theme="dark"] .share-bar,
+[data-theme="dark"] .share-btn,
+[data-theme="dark"] .theme-btn,
+[data-theme="dark"] .page-btn {
+  background: #1a1d2b;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .inline-cta-box {
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.14), rgba(37, 99, 235, 0.12));
+}
+
+[data-theme="dark"] .article-wrap p,
+[data-theme="dark"] .article-wrap li {
+  color: #cbd5e1;
+}
+
 </style>
 </head>
 <body>
+  <div id="read-progress-bar" class="read-progress-bar"></div>
 
   <header class="navbar">
     <div class="nav-inner">
@@ -1062,6 +1269,7 @@ footer a:hover {
           <li><a href="#how-it-works" class="nav-home-jump">How It Works</a></li>
           <li><a href="#blog-posts" class="nav-home-jump">10,000 Posts</a></li>
           <li><a href="#faq" class="nav-home-jump">FAQ</a></li>
+          <li><button id="theme-toggle" class="theme-btn" type="button" title="Switch Light/Dark Theme" aria-label="Toggle theme">&#x1F319;</button></li>
           <li><button class="nav-btn trigger-locker-btn" type="button">Enter Drop</button></li>
         </ul>
       </nav>
@@ -1206,6 +1414,7 @@ footer a:hover {
           <button class="cat-pill" type="button" data-blog-cat="Giveaways">Giveaways</button>
           <button class="cat-pill" type="button" data-blog-cat="Safety">Safety</button>
           <button class="cat-pill" type="button" data-blog-cat="Guides">Guides</button>
+          <button class="cat-pill" type="button" id="random-post-btn" title="Open a random guide">&#x2728; Surprise Post</button>
         </div>
       </div>
 
@@ -1261,13 +1470,15 @@ footer a:hover {
     </p>
   </footer>
 
-  <!-- Verification & Article Reader Modal -->
+  <!-- Verification Modal -->
   <div id="locker-modal" class="modal-backdrop">
     <div class="modal-card">
       <button id="locker-modal-close" class="modal-x" type="button" aria-label="Close">&times;</button>
       <div id="locker-modal-body"></div>
     </div>
   </div>
+
+  <div id="toast-pop" class="toast-pop">Link copied!</div>
 
   <script>
 // Content Locker Config: NOYEn_MwI_yPSZMc={"it":4462335,"key":"10f11"} -> trigger _cW()
@@ -1407,10 +1618,72 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   events.forEach((evt) => window.addEventListener(evt, onInteract, { passive: true }));
 
+  initThemeSwitch();
+  initReadingProgress();
   initDeviceCustomizer();
   const modalApi = initLockerModal();
   initTenThousandBlog(modalApi);
 });
+
+function showToast(msg) {
+  const el = document.getElementById("toast-pop");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function initThemeSwitch() {
+  const btn = document.getElementById("theme-toggle");
+  const saved = localStorage.getItem("td-theme") || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  if (btn) {
+    btn.textContent = saved === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+    btn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      localStorage.setItem("td-theme", cur);
+      btn.textContent = cur === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+    });
+  }
+}
+
+function initReadingProgress() {
+  const bar = document.getElementById("read-progress-bar");
+  if (!bar) return;
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = max > 0 ? Math.min(100, (h.scrollTop / max) * 100) + "%" : "0%";
+  }, { passive: true });
+}
+
+function updateDynamicSeo(post) {
+  if (!post) {
+    document.title = "Titanium Tech Drops — 10,000 iPhone Guides & Sponsor Giveaways";
+    return;
+  }
+  document.title = `${post.title} | Titanium Drops`;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", post.excerpt);
+
+  const ldEl = document.getElementById("ld-dynamic-article");
+  if (ldEl) {
+    ldEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": post.title,
+      "description": post.excerpt,
+      "author": { "@type": "Organization", "name": "Titanium Drops" },
+      "publisher": { "@type": "Organization", "name": "Titanium Drops" },
+      "mainEntityOfPage": window.location.href
+    });
+  }
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "page_view", { page_title: post.title, page_location: window.location.href });
+  }
+}
 
 function initDeviceCustomizer() {
   const modelEl = document.getElementById("preview-model");
@@ -1633,6 +1906,13 @@ function initLockerModal() {
             <span>${post.readMins} Min Read</span>
           </div>
 
+          <div class="share-bar">
+            <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Share Guide:</span>
+            <button type="button" class="share-btn" id="copy-post-link">&#x1F517; Copy Link</button>
+            <a class="share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(post.title + ' ' + window.location.href)}">WhatsApp</a>
+            <a class="share-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(window.location.href)}">Share on X</a>
+          </div>
+
           ${buildFullArticleHtml(post)}
 
           <h2>Key Takeaways for ${post.device}</h2>
@@ -1672,11 +1952,21 @@ function initLockerModal() {
 
     homeView.style.display = "none";
     articleView.style.display = "block";
+    updateDynamicSeo(post);
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const copyBtn = document.getElementById("copy-post-link");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+        showToast(`Copied Post #${post.id.toLocaleString()} link!`);
+      });
+    }
 
     const goHome = () => {
       articleView.style.display = "none";
       homeView.style.display = "block";
+      updateDynamicSeo(null);
       try {
         history.pushState({}, "", window.location.pathname);
       } catch (_) {}
@@ -1833,13 +2123,29 @@ function initTenThousandBlog(modalApi) {
   }
   catBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      catBtns.forEach((b) => b.classList.remove("active"));
+      if (btn.id === "random-post-btn") {
+        const randId = Math.floor(Math.random() * TOTAL_POSTS) + 1;
+        modalApi.openArticleModal(getPostById(randId));
+        return;
+      }
+      catBtns.forEach((b) => {
+        if (b.id !== "random-post-btn") b.classList.remove("active");
+      });
       btn.classList.add("active");
       activeCat = btn.getAttribute("data-blog-cat") || "All";
       recomputeMatches();
       renderPage();
     });
   });
+
+  // Support ?q= search query (for Google SearchAction Schema)
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialQuery = urlParams.get("q");
+  if (initialQuery && searchInput) {
+    searchInput.value = initialQuery;
+    query = initialQuery.trim();
+    recomputeMatches();
+  }
 
   renderPage();
 
