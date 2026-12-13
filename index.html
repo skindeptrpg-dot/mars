@@ -63,9 +63,10 @@ body {
 }
 
 .nav-inner {
-  max-width: 1180px;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0.9rem 1.5rem;
+  padding: 0.9rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -129,11 +130,19 @@ body {
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
 }
 
-/* Container */
+/* Container - Full Width Responsive */
 .container {
-  max-width: 1180px;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
+}
+
+@media (max-width: 640px) {
+  .container, .nav-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
 /* Hero Split Showcase */
@@ -765,15 +774,117 @@ body {
   text-align: center;
 }
 
-/* Single Article Page Layout */
+/* Single Article Page Layout (Full Page Reader) */
+.full-article-shell {
+  padding: 2rem 0 4rem;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.breadcrumbs button, .breadcrumbs a {
+  background: none;
+  border: none;
+  color: #b45309;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.article-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .article-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .article-wrap {
-  max-width: 840px;
-  margin: 2.5rem auto 4rem;
+  width: 100%;
   background: var(--surface-solid);
   border: 1px solid var(--border);
   border-radius: 24px;
   padding: 2.5rem;
   box-shadow: var(--shadow-md);
+}
+
+.article-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  position: sticky;
+  top: 84px;
+}
+
+.sidebar-box {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-box h3 {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+
+.related-post-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.related-post-btn:hover {
+  color: #b45309;
+}
+
+.related-post-btn:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.article-nav-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.inline-cta-box {
+  margin: 2rem 0;
+  padding: 1.8rem;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%);
+  border: 1px solid rgba(217, 119, 6, 0.35);
 }
 
 @media (max-width: 640px) {
@@ -941,16 +1052,16 @@ footer a:hover {
 
   <header class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand-logo">
+      <a href="index.html" class="brand-logo" id="nav-home-logo">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3" ry="3"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
         Titanium<span>Drops</span>
       </a>
       <nav>
         <ul class="nav-menu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#blog-posts">10,000 Posts</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="index.html" id="nav-home-link">Home</a></li>
+          <li><a href="#how-it-works" class="nav-home-jump">How It Works</a></li>
+          <li><a href="#blog-posts" class="nav-home-jump">10,000 Posts</a></li>
+          <li><a href="#faq" class="nav-home-jump">FAQ</a></li>
           <li><button class="nav-btn trigger-locker-btn" type="button">Enter Drop</button></li>
         </ul>
       </nav>
@@ -958,6 +1069,7 @@ footer a:hover {
   </header>
 
   <main class="container">
+    <div id="home-view">
     <!-- Hero Showcase -->
     <section class="hero-section">
       <div>
@@ -1130,6 +1242,10 @@ footer a:hover {
         </div>
       </div>
     </section>
+    </div><!-- /#home-view -->
+
+    <!-- Full-Page Article Reader View (replaces whole page when a post is opened) -->
+    <section id="article-view" class="full-article-shell" style="display:none;"></section>
   </main>
 
   <footer>
@@ -1474,24 +1590,118 @@ function initLockerModal() {
       clearTimeout(timerId);
       timerId = null;
     }
-    try {
-      history.replaceState(null, "", `#post-${post.id}`);
-    } catch (_) {}
+    closeModal();
 
-    body.innerHTML = `
-      <div style="text-align:left;max-height:74vh;overflow-y:auto;padding-right:6px;">
-        <div class="hero-pill" style="margin-bottom:0.7rem;">Post #${post.id.toLocaleString()} &bull; ${post.category}</div>
-        <h3 style="font-family:var(--font-head);font-size:1.38rem;margin-bottom:0.65rem;line-height:1.25;color:var(--text);">${post.title}</h3>
-        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">${post.readMins} min read &bull; Updated 2026</div>
-        <div style="color:#334155;font-size:0.93rem;line-height:1.65;margin-bottom:1.2rem;">${buildFullArticleHtml(post)}</div>
-        <button type="button" id="art-enter-drop" class="primary-cta">Enter ${post.device} Drop &rarr;</button>
+    const homeView = document.getElementById("home-view");
+    const articleView = document.getElementById("article-view");
+    if (!homeView || !articleView) return;
+
+    if (window.location.hash !== `#post-${post.id}`) {
+      try {
+        history.pushState({ postId: post.id }, "", `#post-${post.id}`);
+      } catch (_) {
+        window.location.hash = `post-${post.id}`;
+      }
+    }
+
+    const prevId = post.id > 1 ? post.id - 1 : null;
+    const nextId = post.id < TOTAL_POSTS ? post.id + 1 : null;
+
+    const related = [];
+    for (let offset = 1; offset <= 5; offset++) {
+      const rId = ((post.id + offset * 37 - 1) % TOTAL_POSTS) + 1;
+      const rp = getPostById(rId);
+      related.push(`<button type="button" class="related-post-btn" data-jump-post="${rp.id}">#${rp.id.toLocaleString()} &bull; ${rp.title}</button>`);
+    }
+
+    articleView.innerHTML = `
+      <div class="breadcrumbs">
+        <button type="button" id="bc-home">&larr; Back to Home</button>
+        <span>/</span>
+        <span>${post.category}</span>
+        <span>/</span>
+        <span>Post #${post.id.toLocaleString()}</span>
+      </div>
+
+      <div class="article-layout-grid">
+        <article class="article-wrap">
+          <div class="hero-pill">${post.category} &bull; Post #${post.id.toLocaleString()} of 10,000</div>
+          <h1>${post.title}</h1>
+          <div class="article-meta">
+            <span>By Titanium Drops Editorial</span>
+            <span>Updated 2026</span>
+            <span>${post.readMins} Min Read</span>
+          </div>
+
+          ${buildFullArticleHtml(post)}
+
+          <h2>Key Takeaways for ${post.device}</h2>
+          <p>Whether you are comparing storage tiers, camera upgrades, or sponsor-funded promotional drops ${post.angle.toLowerCase()}, sticking to transparent browser-based verification keeps your account secure while letting you participate with zero upfront cost.</p>
+
+          <div class="inline-cta-box">
+            <h3 style="font-family:var(--font-head);font-size:1.4rem;margin-bottom:0.4rem;">Enter Today's ${post.device} Drop</h3>
+            <p style="color:var(--muted);font-size:0.94rem;margin-bottom:1.1rem;">No credit card or shipping fee required &mdash; verify your session in under two minutes.</p>
+            <button type="button" id="art-enter-drop" class="primary-cta" style="max-width:340px;">Verify &amp; Unlock Entry &rarr;</button>
+          </div>
+
+          <div class="article-nav-row">
+            ${prevId ? `<button type="button" class="page-btn" data-jump-post="${prevId}">&larr; Previous (Post #${prevId.toLocaleString()})</button>` : `<span></span>`}
+            <button type="button" class="page-btn" id="back-all-posts">All 10,000 Posts</button>
+            ${nextId ? `<button type="button" class="page-btn" data-jump-post="${nextId}">Next (Post #${nextId.toLocaleString()}) &rarr;</button>` : `<span></span>`}
+          </div>
+        </article>
+
+        <aside class="article-sidebar">
+          <div class="sidebar-box">
+            <h3>Active Sponsor Drop</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">
+              Customize your Titanium finish and storage tier for <strong>${post.device}</strong> and complete quick human verification.
+            </p>
+            <button type="button" id="sb-enter-drop" class="primary-cta" style="font-size:0.95rem;padding:0.85rem 1rem;">
+              Enter ${post.device} Drop &rarr;
+            </button>
+          </div>
+
+          <div class="sidebar-box">
+            <h3>More From 10,000 Guides</h3>
+            <div>${related.join("")}</div>
+          </div>
+        </aside>
       </div>
     `;
-    modal.classList.add("open");
+
+    homeView.style.display = "none";
+    articleView.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const goHome = () => {
+      articleView.style.display = "none";
+      homeView.style.display = "block";
+      try {
+        history.pushState({}, "", window.location.pathname);
+      } catch (_) {}
+    };
+
+    const bcHome = document.getElementById("bc-home");
+    const backAll = document.getElementById("back-all-posts");
+    if (bcHome) bcHome.addEventListener("click", goHome);
+    if (backAll) backAll.addEventListener("click", () => {
+      goHome();
+      const bp = document.getElementById("blog-posts");
+      if (bp) bp.scrollIntoView({ behavior: "smooth" });
+    });
+
     const enterBtn = document.getElementById("art-enter-drop");
-    if (enterBtn) {
-      enterBtn.addEventListener("click", () => startFlow(`${post.device} (${post.angle})`));
-    }
+    const sbBtn = document.getElementById("sb-enter-drop");
+    if (enterBtn) enterBtn.addEventListener("click", () => startFlow(`${post.device} (${post.angle})`));
+    if (sbBtn) sbBtn.addEventListener("click", () => startFlow(`${post.device} (${post.angle})`));
+
+    articleView.querySelectorAll("[data-jump-post]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = parseInt(btn.getAttribute("data-jump-post"), 10);
+        openArticleModal(getPostById(pid));
+      });
+    });
   }
 
   return { startFlow, openArticleModal };
@@ -1632,6 +1842,49 @@ function initTenThousandBlog(modalApi) {
   });
 
   renderPage();
+
+  function showHomeView(scrollTargetId) {
+    const homeView = document.getElementById("home-view");
+    const articleView = document.getElementById("article-view");
+    if (articleView) articleView.style.display = "none";
+    if (homeView) homeView.style.display = "block";
+    if (scrollTargetId) {
+      const el = document.getElementById(scrollTargetId);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  const navLogo = document.getElementById("nav-home-logo");
+  const navHome = document.getElementById("nav-home-link");
+  [navLogo, navHome].forEach((el) => {
+    if (el) el.addEventListener("click", (e) => {
+      e.preventDefault();
+      try { history.pushState({}, "", window.location.pathname); } catch (_) {}
+      showHomeView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  document.querySelectorAll(".nav-home-jump").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const target = (link.getAttribute("href") || "").replace("#", "");
+      if (target) {
+        e.preventDefault();
+        try { history.pushState({}, "", `#${target}`); } catch (_) {}
+        showHomeView(target);
+      }
+    });
+  });
+
+  window.addEventListener("popstate", () => {
+    const m = window.location.hash.match(/^#post-(\d+)$/);
+    if (m) {
+      const pid = parseInt(m[1], 10);
+      if (pid >= 1 && pid <= TOTAL_POSTS) modalApi.openArticleModal(getPostById(pid));
+    } else {
+      showHomeView();
+    }
+  });
 
   // Direct link support (#post-1 .. #post-10000)
   const hashMatch = window.location.hash.match(/^#post-(\d+)$/);
