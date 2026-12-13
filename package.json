@@ -1,0 +1,22 @@
+{
+  "name": "cpa-giftcard-portal",
+  "version": "1.0.0",
+  "description": "Premium, SEO-Optimized CPA Gift Card Portal Generator",
+  "main": "generate.js",
+  "scripts": {
+    "build": "python generate.py",
+    "start": "npx serve dist"
+  },
+  "keywords": [
+    "giftcard",
+    "cpa",
+    "seo",
+    "generator",
+    "adsense"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
